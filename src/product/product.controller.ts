@@ -1,0 +1,35 @@
+import { Body, Controller, Delete, Get, Param, Post, Put } from "@nestjs/common";
+import { ProductService } from "./product.service";
+import { CreateProductDto } from "./dto/create-product.dto";
+import { UpdateProductDto } from "./dto/update-product.dto";
+
+@Controller()
+export class ProductController {
+    constructor(private readonly productService: ProductService) {}
+
+    @Get("get_all_products")
+    getAllProduct() {
+        return this.productService.getAllProducts()
+    }
+
+    @Post("add_product")
+    addProduct(@Body() createProductDto: CreateProductDto){
+        return this.productService.addProduct(createProductDto)
+    }
+
+    @Get(":id")
+    getOneProduct(@Param("id") id: number){
+        return this.productService.getOneProduct(id)
+    }
+
+    @Put("update_product/:id")
+    updateProduct(@Param("id") id: number, @Body() updateProductDto: UpdateProductDto){
+        return this.productService.updateProduct(id, updateProductDto)
+    }
+
+    @Delete("delete_product/:id")
+    DeleteProduct(@Param("id") id: number){
+        return this.productService.deleteProduct(id)
+    }
+
+}
